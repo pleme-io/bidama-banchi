@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "bluefile_b3": "b3:6dd7893f437f7950b0d39f6cc160ac28cd6d49446f144b78d1db3fcbf49c9100",
+  "manifest": {
+    "schema": 1,
+    "name": "banchi",
+    "version": "0.1.0",
+    "needs": {
+      "kyohi": "^0.1.0",
+      "ran": "^0.1.0",
+      "retsu": "^0.1.0"
+    },
+    "when": "anytime",
+    "sources": {},
+    "packages": [],
+    "runs": {},
+    "tools": [],
+    "checks": {},
+    "apps": {},
+    "catalog": null
+  },
+  "sources": {}
+}

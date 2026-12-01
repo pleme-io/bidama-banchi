@@ -1,0 +1,110 @@
+[
+  {
+    "name": "an octet may be 256",
+    "file": "banchi.b",
+    "find": "to_int(text) <= 255",
+    "replace": "to_int(text) <= 256"
+  },
+  {
+    "name": "a dotted quad may have three octets",
+    "file": "banchi.b",
+    "find": "size(ps) == 4 and",
+    "replace": "size(ps) >= 3 and"
+  },
+  {
+    "name": "octets are read in base 255",
+    "file": "banchi.b",
+    "find": "acc * 256 + to_int(o)",
+    "replace": "acc * 255 + to_int(o)"
+  },
+  {
+    "name": "dotted drops the low octet",
+    "file": "banchi.b",
+    "find": "[24, 16, 8, 0]",
+    "replace": "[24, 16, 8, 8]"
+  },
+  {
+    "name": "span is off by one bit",
+    "file": "banchi.b",
+    "find": "shift_left(1, 32 - prefix)\nend",
+    "replace": "shift_left(1, 31 - prefix)\nend"
+  },
+  {
+    "name": "parse keeps the host bits",
+    "file": "banchi.b",
+    "find": "{network: floor_to(address(first(ps)), p), prefix: p}",
+    "replace": "{network: address(first(ps)), prefix: p}"
+  },
+  {
+    "name": "parse admits /33",
+    "file": "banchi.b",
+    "find": "p.nil? or p > 32 or",
+    "replace": "p.nil? or p > 33 or"
+  },
+  {
+    "name": "contains? ignores the inner length",
+    "file": "banchi.b",
+    "find": "i[:prefix] >= o[:prefix] and floor_to",
+    "replace": "true and floor_to"
+  },
+  {
+    "name": "overlaps? looks one way",
+    "file": "banchi.b",
+    "find": "contains?(a, b) or contains?(b, a)",
+    "replace": "contains?(a, b)"
+  },
+  {
+    "name": "subnet allows a /33",
+    "file": "banchi.b",
+    "find": "n[:prefix] + newbits <= 32 and",
+    "replace": "n[:prefix] + newbits <= 33 and"
+  },
+  {
+    "name": "subnet allows netnum past its count",
+    "file": "banchi.b",
+    "find": "netnum < shift_left(1, newbits)",
+    "replace": "netnum <= shift_left(1, newbits)"
+  },
+  {
+    "name": "subnet steps by the wrong size",
+    "file": "banchi.b",
+    "find": "n[:network] + netnum * span(p)",
+    "replace": "n[:network] + netnum * span(p + 1)"
+  },
+  {
+    "name": "host has one address past the end",
+    "file": "banchi.b",
+    "find": "hostnum >= s or",
+    "replace": "hostnum > s or"
+  },
+  {
+    "name": "hosts counts a /31 as none",
+    "file": "banchi.b",
+    "find": "if p >= 31",
+    "replace": "if p >= 32"
+  },
+  {
+    "name": "an overlap is never refused",
+    "file": "banchi.b",
+    "find": "if clash.nil?",
+    "replace": "if true"
+  },
+  {
+    "name": "carve keeps no refusal",
+    "file": "banchi.b",
+    "find": "assoc(acc, :refusals, push(acc[:refusals], refusal_of(got)))",
+    "replace": "acc"
+  },
+  {
+    "name": "inside? reads its arguments as contains? does",
+    "file": "banchi.b",
+    "find": "  contains?(outer, x)\n",
+    "replace": "  contains?(x, outer)\n"
+  },
+  {
+    "name": "octets? holds of a part that is no octet",
+    "file": "banchi.b",
+    "find": "  not any?((p) -> not octet?(p), parts)",
+    "replace": "  not any?((p) -> false, parts)"
+  }
+]
